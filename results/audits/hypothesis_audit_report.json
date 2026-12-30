@@ -1,0 +1,152 @@
+{
+  "schema_version": "3.0",
+  "stage": "02_hypothesis_auditor",
+  "generated_utc": "2026-12-30T18:57:19.961408+00:00",
+  "severity_counts": {
+    "BLOCKER": 0,
+    "MAJOR": 0,
+    "MINOR": 0
+  },
+  "blockers": [],
+  "top_entities_tested": {
+    "top_mofa_factor": "MOFA_F9",
+    "top_wgcna_module": "ME2",
+    "lomo_immune_markers_kept": [
+      "PTPRC",
+      "CD3D",
+      "CD8A",
+      "MS4A1",
+      "CD68",
+      "NKG7"
+    ],
+    "lomo_stromal_markers_kept": [
+      "COL1A1",
+      "FAP",
+      "DCN",
+      "VIM",
+      "PDGFRB",
+      "THY1"
+    ],
+    "largest_tss_left_out": "BH",
+    "rppa_subset_er_schoenfeld_p": {
+      "OS": 0.02460811043954826,
+      "PFI": 0.03238075627481632
+    },
+    "me2_lomo_suppression": {
+      "os_hr": 0.7353,
+      "os_p": 0.0019195246430108357,
+      "pfi_hr": 0.7099,
+      "pfi_p": 0.0006385214518482829
+    },
+    "age_competing_risks": {
+      "pfi_late_gt_5yr_hr": 0.4876,
+      "pfi_late_gt_5yr_p": 0.0104113717428167,
+      "os_late_gt_5yr_hr": 1.3849,
+      "os_late_gt_5yr_p": 0.04165310321407072
+    }
+  },
+  "verdicts": [
+    {
+      "entity_id": "H1_cutpoint_and_screening_leakage",
+      "label": "H1: Naive cutpoint & pre-split screening inflate null performance",
+      "verdict": "ROBUST",
+      "checks_passed": "4/4",
+      "evidence_note": "Cutpoint null FPR OS 28.0%->11.0%; High-dim perm C OS 0.634->0.497, PFI 0.652->0.497."
+    },
+    {
+      "entity_id": "H2_er_ph_violation_and_5yr_crossing",
+      "label": "H2: ER-negative violates Cox PH & attenuates past 5 years",
+      "verdict": "ROBUST",
+      "checks_passed": "4/4",
+      "evidence_note": "OS PH p=0.0215 (HR 2.46->0.87), PFI PH p=0.0128 (HR 2.43->0.39); RPPA subset PH p OS=0.0246, PFI=0.0324."
+    },
+    {
+      "entity_id": "H3_multiomics_incremental_oof_over_clinical",
+      "label": "H3: Multi-omics adds OOF C-index over Age+4-Stage baseline",
+      "verdict": "FRAGILE",
+      "checks_passed": "0/2 NB p<0.05",
+      "evidence_note": "Under honest Age+4-Stage baseline and Nadeau-Bengio corrected t-test, incremental OOF deltas do not clear p<0.05 (PFI MOFA+ dC=+0.0457, NB p=0.121; PFI Inductive PCA dC=+0.0599, NB p=0.109; OS MOFA+ NB p=0.231)."
+    },
+    {
+      "entity_id": "H4_endpoint_and_confounder_sensitivity",
+      "label": "H4: Conclusions depend on endpoint, RPPA subset & TSS control",
+      "verdict": "CONTEXT_OR_PROXY_DEPENDENT",
+      "checks_passed": "5/5 families",
+      "evidence_note": "ER- HR attenuates on RPPA subset (OS p=0.074, PFI p=0.056) and multi-omics gain holds for PFI but not OS; Stage III/IV stays ROBUST (17/17)."
+    },
+    {
+      "entity_id": "Clinical_Stage_III_IV",
+      "label": "Stage III/IV vs Stage I/II (adjusted)",
+      "verdict": "ROBUST",
+      "checks_passed": "17/17",
+      "evidence_note": "Passed 17/17 perturbations with consistent direction and p<0.05."
+    },
+    {
+      "entity_id": "Clinical_Age",
+      "label": "Age at diagnosis (per 1 SD, adjusted)",
+      "verdict": "FRAGILE",
+      "checks_passed": "19/19",
+      "evidence_note": "Consistent direction (19/19), nominal p<0.05 in 10/19 perturbations."
+    },
+    {
+      "entity_id": "MOFA_F9",
+      "label": "Top MOFA+ factor (MOFA_F9, protective axis)",
+      "verdict": "FRAGILE",
+      "checks_passed": "17/17",
+      "evidence_note": "Consistent direction (17/17), nominal p<0.05 in 16/17 perturbations."
+    },
+    {
+      "entity_id": "ME2",
+      "label": "Top WGCNA module (ME2, Luminal/ER axis)",
+      "verdict": "CONTEXT_OR_PROXY_DEPENDENT",
+      "checks_passed": "11/11",
+      "evidence_note": "Consistent direction (11/11), nominal p<0.05 in 9/11, but attenuated when adjusted for ER IHC context."
+    }
+  ],
+  "handoff_items": {
+    "verdict_counts": {
+      "ROBUST": 3,
+      "FRAGILE": 3,
+      "CONTEXT_OR_PROXY_DEPENDENT": 2
+    },
+    "non_robust_entities": [
+      {
+        "id": "H3_multiomics_incremental_oof_over_clinical",
+        "label": "H3: Multi-omics adds OOF C-index over Age+4-Stage baseline",
+        "verdict": "FRAGILE"
+      },
+      {
+        "id": "H4_endpoint_and_confounder_sensitivity",
+        "label": "H4: Conclusions depend on endpoint, RPPA subset & TSS control",
+        "verdict": "CONTEXT_OR_PROXY_DEPENDENT"
+      },
+      {
+        "id": "Clinical_Age",
+        "label": "Age at diagnosis (per 1 SD, adjusted)",
+        "verdict": "FRAGILE"
+      },
+      {
+        "id": "MOFA_F9",
+        "label": "Top MOFA+ factor (MOFA_F9, protective axis)",
+        "verdict": "FRAGILE"
+      },
+      {
+        "id": "ME2",
+        "label": "Top WGCNA module (ME2, Luminal/ER axis)",
+        "verdict": "CONTEXT_OR_PROXY_DEPENDENT"
+      }
+    ],
+    "untested_space": [
+      "No external independent breast cancer validation cohort (e.g. METABRIC) evaluated in this repository.",
+      "DNA methylation HM450 and somatic mutation burden/TP53 status were not included in the 3-omics MOFA+ integration.",
+      "Adjuvant treatment regimens (tamoxifen, aromatase inhibitors, taxanes, trastuzumab) are not fully recorded and may mediate late (>5 yr) ER-positive hazard patterns.",
+      "Causal direction between tumor microenvironment (immune/stromal) infiltration and survival cannot be established from bulk cross-sectional TCGA expression."
+    ],
+    "human_judgment_questions": [
+      "Should future modeling prioritize PFI over OS for TCGA-BRCA given that multi-omics added +0.049 to +0.068 OOF C-index on PFI but 0.000 on OS?",
+      "How should late (>5 yr) ER-positive recurrence risk be communicated clinically when TCGA follow-up beyond 5 years retains only 21 PFI events?",
+      "Does MOFA_F9 merit external validation in METABRIC or SCAN-B before drawing any translational claim?"
+    ]
+  },
+  "peak_rss_gb": 0.236
+}

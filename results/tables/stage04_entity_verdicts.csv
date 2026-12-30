@@ -1,0 +1,9 @@
+entity_id,label,verdict,checks_passed,evidence_note
+H1_cutpoint_and_screening_leakage,H1: Naive cutpoint & pre-split screening inflate null performance,ROBUST,4/4,"Cutpoint null FPR OS 28.0%->11.0%; High-dim perm C OS 0.634->0.497, PFI 0.652->0.497."
+H2_er_ph_violation_and_5yr_crossing,H2: ER-negative violates Cox PH & attenuates past 5 years,ROBUST,4/4,"OS PH p=0.0215 (HR 2.46->0.87), PFI PH p=0.0128 (HR 2.43->0.39); RPPA subset PH p OS=0.0246, PFI=0.0324."
+H3_multiomics_incremental_oof_over_clinical,H3: Multi-omics adds OOF C-index over Age+4-Stage baseline,FRAGILE,0/2 NB p<0.05,"Under honest Age+4-Stage baseline and Nadeau-Bengio corrected t-test, incremental OOF deltas do not clear p<0.05 (PFI MOFA+ dC=+0.0457, NB p=0.121; PFI Inductive PCA dC=+0.0599, NB p=0.109; OS MOFA+ NB p=0.231)."
+H4_endpoint_and_confounder_sensitivity,"H4: Conclusions depend on endpoint, RPPA subset & TSS control",CONTEXT_OR_PROXY_DEPENDENT,5/5 families,"ER- HR attenuates on RPPA subset (OS p=0.074, PFI p=0.056) and multi-omics gain holds for PFI but not OS; Stage III/IV stays ROBUST (17/17)."
+Clinical_Stage_III_IV,Stage III/IV vs Stage I/II (adjusted),ROBUST,17/17,Passed 17/17 perturbations with consistent direction and p<0.05.
+Clinical_Age,"Age at diagnosis (per 1 SD, adjusted)",FRAGILE,19/19,"Consistent direction (19/19), nominal p<0.05 in 10/19 perturbations."
+MOFA_F9,"Top MOFA+ factor (MOFA_F9, protective axis)",FRAGILE,17/17,"Consistent direction (17/17), nominal p<0.05 in 16/17 perturbations."
+ME2,"Top WGCNA module (ME2, Luminal/ER axis)",CONTEXT_OR_PROXY_DEPENDENT,11/11,"Consistent direction (11/11), nominal p<0.05 in 9/11, but attenuated when adjusted for ER IHC context."

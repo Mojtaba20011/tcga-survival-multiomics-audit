@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-30T18:21:58.813621+00:00",
+  "source_hub": "UCSC Xena (Pan-Cancer Atlas Hub + TCGA-BRCA Hub)",
+  "files": {
+    "Survival_SupplementalTable_S1_20171025_xena_sp": {
+      "url": "https://pancanatlas.xenahubs.net/download/Survival_SupplementalTable_S1_20171025_xena_sp",
+      "expected_bytes": 2419504,
+      "bytes": 2419504,
+      "size_matches_expected": true,
+      "sha256": "a5e704158bb5c51cded8a368accd999dfb259d428e88bbb0c4386078c5df9617"
+    },
+    "TCGASubtype.20170308.tsv.gz": {
+      "url": "https://pancanatlas.xenahubs.net/download/TCGASubtype.20170308.tsv.gz",
+      "expected_bytes": 45121,
+      "bytes": 45121,
+      "size_matches_expected": true,
+      "sha256": "fa8f77e8b1075805befb6b39c0196b66c588c97fcb057d8ab1a2e321c6041975"
+    },
+    "BRCA_clinicalMatrix.tsv": {
+      "url": "https://tcga.xenahubs.net/download/TCGA.BRCA.sampleMap/BRCA_clinicalMatrix",
+      "expected_bytes": 1698413,
+      "bytes": 1698413,
+      "size_matches_expected": true,
+      "sha256": "39eb3be0fb86e6a577bd2cc01502a7fa5a271e1e1cba294e9dc644ad99580d7f"
+    },
+    "HiSeqV2.gz": {
+      "url": "https://tcga.xenahubs.net/download/TCGA.BRCA.sampleMap/HiSeqV2.gz",
+      "expected_bytes": 64286337,
+      "bytes": 64286337,
+      "size_matches_expected": true,
+      "sha256": "263bf67245cc4b9062676583c0ff0306f08471a26aafd5504037e1da22133746"
+    },
+    "RPPA_RBN.gz": {
+      "url": "https://tcga.xenahubs.net/download/TCGA.BRCA.sampleMap/RPPA_RBN.gz",
+      "expected_bytes": 740774,
+      "bytes": 740774,
+      "size_matches_expected": true,
+      "sha256": "7823a7a375495f7e5f114d0c7ec8773e070cb9ac409785f98045d12ab71195e6"
+    },
+    "Gistic2_CopyNumber_Gistic2_all_thresholded.by_genes.gz": {
+      "url": "https://tcga.xenahubs.net/download/TCGA.BRCA.sampleMap/Gistic2_CopyNumber_Gistic2_all_thresholded.by_genes.gz",
+      "expected_bytes": 2364989,
+      "bytes": 2364989,
+      "size_matches_expected": true,
+      "sha256": "c45b1f8ea19c8dc20bd614d0863a40cccc633518d0ad05d2c7fff5f75781e980"
+    }
+  }
+}

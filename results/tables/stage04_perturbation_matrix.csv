@@ -1,0 +1,73 @@
+perturbation_id,perturbation,endpoint,covariate,n_obs,n_events,hr,ci_lo,ci_hi,p_value
+P1_endpoint,Endpoint=OS (3-omics),OS,age_z,703,101,1.7518,1.439,2.1325,2.316901735784186e-08
+P1_endpoint,Endpoint=OS (3-omics),OS,stage_high,703,101,2.6433,1.7899,3.9036,1.024878021841423e-06
+P1_endpoint,Endpoint=OS (3-omics),OS,MOFA_F9,703,101,0.7619,0.6314,0.9194,0.004555178246271173
+P1_endpoint,"Endpoint=OS (3-omics, ME2)",OS,ME2,703,101,0.8345,0.6968,0.9995,0.049343436097943616
+P1_endpoint,Endpoint=PFI (3-omics),PFI,age_z,703,96,1.1751,0.965,1.4309,0.10832101989214381
+P1_endpoint,Endpoint=PFI (3-omics),PFI,stage_high,703,96,2.6745,1.8013,3.9709,1.0695096478325824e-06
+P1_endpoint,Endpoint=PFI (3-omics),PFI,MOFA_F9,703,96,0.7719,0.6381,0.9339,0.007713913131336598
+P1_endpoint,"Endpoint=PFI (3-omics, ME2)",PFI,ME2,703,96,0.8039,0.6686,0.9665,0.020212454278262952
+P1_endpoint,Endpoint=DSS (3-omics),DSS,age_z,689,56,1.4851,1.15,1.9177,0.0024314396293877087
+P1_endpoint,Endpoint=DSS (3-omics),DSS,stage_high,689,56,3.6608,2.2109,6.0616,4.567109570601876e-07
+P1_endpoint,Endpoint=DSS (3-omics),DSS,MOFA_F9,689,56,0.7159,0.5621,0.9117,0.006741525122234979
+P1_endpoint,"Endpoint=DSS (3-omics, ME2)",DSS,ME2,689,56,0.7554,0.5981,0.9542,0.018618929430103175
+P2_rppa_subset,Full Primary Cohort,OS,age_z,1006,131,1.5675,1.3265,1.8523,1.3160147659192864e-07
+P2_rppa_subset,Full Primary Cohort,OS,stage_high,1006,131,2.8604,2.0368,4.017,1.3144461522095447e-09
+P2_rppa_subset,Full Primary Cohort,OS,er_negative,1006,131,1.7822,1.2322,2.5778,0.0021502138767535792
+P2_rppa_subset,3-Omics RPPA Subset,OS,age_z,662,92,1.7083,1.3964,2.0899,1.933048715426497e-07
+P2_rppa_subset,3-Omics RPPA Subset,OS,stage_high,662,92,2.7876,1.8589,4.1803,7.096966270324739e-07
+P2_rppa_subset,3-Omics RPPA Subset,OS,er_negative,662,92,1.5123,0.9606,2.3809,0.07406424521142953
+P2_rppa_subset,Full Primary Cohort,PFI,age_z,1006,130,1.0634,0.8995,1.2572,0.47187247607870353
+P2_rppa_subset,Full Primary Cohort,PFI,stage_high,1006,130,2.9685,2.1136,4.169,3.4118324514201506e-10
+P2_rppa_subset,Full Primary Cohort,PFI,er_negative,1006,130,1.8539,1.2944,2.6552,0.0007582804263441465
+P2_rppa_subset,3-Omics RPPA Subset,PFI,age_z,662,90,1.1224,0.9172,1.3736,0.26240367122238123
+P2_rppa_subset,3-Omics RPPA Subset,PFI,stage_high,662,90,2.7296,1.8166,4.1013,1.3411112674437907e-06
+P2_rppa_subset,3-Omics RPPA Subset,PFI,er_negative,662,90,1.5393,0.9893,2.3951,0.055815810821829875
+P3_tss_control,TSS-Stratified Cox,OS,age_z,703,101,1.4735,1.2032,1.8045,0.00017735259242135918
+P3_tss_control,TSS-Stratified Cox,OS,stage_high,703,101,2.9697,1.9514,4.5192,3.761069554555984e-07
+P3_tss_control,TSS-Stratified Cox,OS,MOFA_F9,703,101,0.7183,0.5909,0.8731,0.0008923716080948295
+P3_tss_control,TSS-Stratified (ME2),OS,ME2,703,101,0.8108,0.6719,0.9783,0.028608059925326564
+P3_tss_control,Leave-Out TSS=BH,OS,age_z,596,61,1.538,1.1987,1.9732,0.0007100096086251203
+P3_tss_control,Leave-Out TSS=BH,OS,stage_high,596,61,3.2305,1.9746,5.285,3.027046264098536e-06
+P3_tss_control,Leave-Out TSS=BH,OS,MOFA_F9,596,61,0.7461,0.588,0.9467,0.015929629072847184
+P3_tss_control,Leave-Out TSS=BH (ME2),OS,ME2,596,61,0.766,0.6096,0.9626,0.022175613927136427
+P3_tss_control,TSS-Stratified Cox,PFI,age_z,703,96,1.0982,0.8934,1.3499,0.3736471268509284
+P3_tss_control,TSS-Stratified Cox,PFI,stage_high,703,96,2.671,1.7709,4.0284,2.7884720436002147e-06
+P3_tss_control,TSS-Stratified Cox,PFI,MOFA_F9,703,96,0.756,0.62,0.9217,0.005662322302257095
+P3_tss_control,TSS-Stratified (ME2),PFI,ME2,703,96,0.7927,0.657,0.9565,0.015341417476205984
+P3_tss_control,Leave-Out TSS=BH,PFI,age_z,596,77,1.1286,0.9063,1.4055,0.2796794369293284
+P3_tss_control,Leave-Out TSS=BH,PFI,stage_high,596,77,2.8668,1.8493,4.4441,2.4925206509199765e-06
+P3_tss_control,Leave-Out TSS=BH,PFI,MOFA_F9,596,77,0.7742,0.6256,0.9582,0.018626335548567116
+P3_tss_control,Leave-Out TSS=BH (ME2),PFI,ME2,596,77,0.7873,0.6411,0.9667,0.02243986066397557
+P4_qc_sensitivity,Female-only (excl. 12 males),OS,age_z,695,101,1.7691,1.4535,2.1532,1.2697231929274844e-08
+P4_qc_sensitivity,Female-only (excl. 12 males),OS,stage_high,695,101,2.666,1.8058,3.9359,8.090002629192555e-07
+P4_qc_sensitivity,Female-only (excl. 12 males),OS,MOFA_F9,695,101,0.7705,0.6367,0.9324,0.007383031008250175
+P4_qc_sensitivity,ER-concordant only (excl. 24),OS,age_z,688,99,1.7539,1.4383,2.1387,2.8326265101549513e-08
+P4_qc_sensitivity,ER-concordant only (excl. 24),OS,stage_high,688,99,2.5947,1.7495,3.8481,2.119689448244623e-06
+P4_qc_sensitivity,ER-concordant only (excl. 24),OS,MOFA_F9,688,99,0.7614,0.6303,0.9197,0.004667292775574945
+P4_qc_sensitivity,Retain Unknown Stage indicator,OS,age_z,717,106,1.7417,1.4351,2.1137,1.9459828445905306e-08
+P4_qc_sensitivity,Retain Unknown Stage indicator,OS,stage_high_imp0,717,106,2.6486,1.7945,3.9091,9.390478267136435e-07
+P4_qc_sensitivity,Retain Unknown Stage indicator,OS,MOFA_F9,717,106,0.7663,0.6356,0.9239,0.005282951092519505
+P4_qc_sensitivity,Naive incl. Redacted+0d (0.5d floor),OS,age_z,1022,131,1.575,1.3331,1.8608,9.32088455263801e-08
+P4_qc_sensitivity,Naive incl. Redacted+0d (0.5d floor),OS,stage_high,1022,131,2.8783,2.0497,4.0418,1.0383412557687499e-09
+P4_qc_sensitivity,Naive incl. Redacted+0d (0.5d floor),OS,er_negative,1022,131,1.7619,1.218,2.5486,0.0026362837714367163
+P4_qc_sensitivity,Female-only (excl. 12 males),PFI,age_z,695,96,1.1862,0.974,1.4445,0.08949410429352367
+P4_qc_sensitivity,Female-only (excl. 12 males),PFI,stage_high,695,96,2.6862,1.8094,3.9879,9.51720319451487e-07
+P4_qc_sensitivity,Female-only (excl. 12 males),PFI,MOFA_F9,695,96,0.7771,0.6413,0.9417,0.010065531271559909
+P4_qc_sensitivity,ER-concordant only (excl. 24),PFI,age_z,688,92,1.2189,0.9974,1.4896,0.053018801903005695
+P4_qc_sensitivity,ER-concordant only (excl. 24),PFI,stage_high,688,92,2.6318,1.757,3.9424,2.6858281302151366e-06
+P4_qc_sensitivity,ER-concordant only (excl. 24),PFI,MOFA_F9,688,92,0.7548,0.6224,0.9154,0.004257298037704496
+P4_qc_sensitivity,Retain Unknown Stage indicator,PFI,age_z,717,100,1.164,0.959,1.4129,0.12452231060833042
+P4_qc_sensitivity,Retain Unknown Stage indicator,PFI,stage_high_imp0,717,100,2.6744,1.802,3.9689,1.0411280472055847e-06
+P4_qc_sensitivity,Retain Unknown Stage indicator,PFI,MOFA_F9,717,100,0.7607,0.6313,0.9164,0.0040052497931612075
+P4_qc_sensitivity,Naive incl. Redacted+0d (0.5d floor),PFI,age_z,1022,130,1.0679,0.9035,1.2624,0.4411246240318427
+P4_qc_sensitivity,Naive incl. Redacted+0d (0.5d floor),PFI,stage_high,1022,130,2.9902,2.1291,4.1996,2.603465464752202e-10
+P4_qc_sensitivity,Naive incl. Redacted+0d (0.5d floor),PFI,er_negative,1022,130,1.8315,1.2785,2.6235,0.0009668654198870927
+P5_lomo_purity,LOMO Immune+Stromal adj. (MOFA_F9),OS,MOFA_F9,703,101,0.8006,0.6557,0.9775,0.02900035024272707
+P5_lomo_purity,LOMO Immune+Stromal adj. (ME2),OS,ME2,703,101,0.7353,0.6055,0.893,0.0019195246430108357
+P5_lomo_purity,Clinical ER adj. (MOFA_F9),OS,MOFA_F9,662,92,0.776,0.6343,0.9493,0.013660448428050774
+P5_lomo_purity,Clinical ER adj. (ME2),OS,ME2,662,92,0.8777,0.6815,1.1304,0.31227454612399663
+P5_lomo_purity,LOMO Immune+Stromal adj. (MOFA_F9),PFI,MOFA_F9,703,96,0.8196,0.6677,1.0061,0.05718464831164789
+P5_lomo_purity,LOMO Immune+Stromal adj. (ME2),PFI,ME2,703,96,0.7099,0.5832,0.8642,0.0006385214518482829
+P5_lomo_purity,Clinical ER adj. (MOFA_F9),PFI,MOFA_F9,662,90,0.7881,0.6458,0.9617,0.019042321970155318
+P5_lomo_purity,Clinical ER adj. (ME2),PFI,ME2,662,90,0.8563,0.6587,1.1131,0.24628019187156303

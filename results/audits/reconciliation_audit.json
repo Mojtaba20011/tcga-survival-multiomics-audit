@@ -1,0 +1,258 @@
+{
+  "schema_version": "3.0",
+  "stage": "03_reviewer2_critic",
+  "project_dir": "C:\\Users\\xerkx\\OneDrive\\Desktop\\bioinformatic\\github_portfolio\\tcga-survival-multiomics-audit",
+  "severity_counts": {
+    "BLOCKER": 0,
+    "MAJOR": 1,
+    "MINOR": 0
+  },
+  "blockers": [],
+  "handoff_items": {
+    "tracked_file_sha256": {
+      ".github/workflows/ci.yml": "9e2a50a752139e60a09741686b136f92262a526358757cf09b0488dafb9a0d6f",
+      ".github/workflows/pages.yml": "68884e39c5ddee70f7398966d5e6fcaa176d7a33f55bd58105d997cfbea672c9",
+      "docs/DATA_PROVENANCE_AND_LICENSE.md": "866e58a57ef11cb9f2163e53e9e6404ad9bccf14ada22a7acc86d3c3ddcca963",
+      "docs/STUDY_DESIGN.md": "b880eae708cfa97fda0b3164be6fd825000c62750ae14e9e32338b9e1ccd5960",
+      "README.md": "de8c67ef32ea659dee12cac61f49f2d4c6c132a16d175a58c965f04c1f693079",
+      "requirements.txt": "f9378577fa49a09488ee82f43970b26e94bd9edecdbb976ae0d456fe7fd9e58b",
+      "results/figures/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/figures/fig1_metadata_forensics.png": "42dcd9d16a2f87fccacb20a3ff9b095c7fe67526c7df857c6139e7314824c3b6",
+      "results/figures/fig1_metadata_forensics.svg": "b853091014870ca0a600d1836b5b220dc4a06930485edbf61417fc5de3856f0c",
+      "results/figures/fig2_survival_leakage_and_ph_audit.png": "1aab71cd79a6e7d6901cd06e92e27bc80afa92f1fa9ef4cd1c2737c06d6abb17",
+      "results/figures/fig2_survival_leakage_and_ph_audit.svg": "c95ae41e62a9c1111bf20ebcf3ee5a0062160498d289fcb21662e8e77d66e7f4",
+      "results/figures/fig3_mofa_wgcna_multiomics_audit.png": "1aa364d12d566722d10f5d083843700847b2a357c4b33edddc731250386e184c",
+      "results/figures/fig3_mofa_wgcna_multiomics_audit.svg": "88eabbad8c2b586408e36c39854ac65c157188f4665a844e8153274eb0f1c693",
+      "results/figures/fig4_perturbation_and_verdict_audit.png": "73b7d5df408f657e8f77034964dd9d42ba663ba6148742630623693255b913d3",
+      "results/figures/fig4_perturbation_and_verdict_audit.svg": "25eed1bceaa9c9b4b4b3e62c4c4af1895c30ebf8df32c20d519feba9eda7cbc8",
+      "results/report.html": "208f0802898a49030569edf1155e1541b5d8617f8c4c18d08434bf61864c2cca",
+      "results/tables/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/tables/key_metrics.json": "44e89c0222fbb905956348a3a053abb4bacb6a49b4d481128805ce783dc95d93",
+      "results/tables/stage01_forensics_ledger.csv": "d9103d92993a897db7493632cbf16a8e334673b24b9d3597e2f8858181e8d099",
+      "results/tables/stage02_h1_cutpoint_audit.csv": "043fa72bf56f4dd5ffad2dc71645f0a5e7b0ce2210185b444743a818d5089e45",
+      "results/tables/stage02_h1_highdim_leakage.csv": "cba037bbae3419b38c114a6806dff0251163302ef0c39bc668c202fab12a0e26",
+      "results/tables/stage02_h2_schoenfeld_and_rescue.csv": "7eec0add35dc6d416a520da076c29c948069b824a00b411b9987de9a9998d35c",
+      "results/tables/stage03_mofa_variance_and_confounders.csv": "f7253bd3fc86eb44491deec8b1581e639adc7d3ddf6ff7d7c74a79434ef0434c",
+      "results/tables/stage03_survival_benchmark_oof.csv": "ee4cb7754f2792573f154d3065e38f72910505c8137c54cdd5934e9a258eba42",
+      "results/tables/stage03_wgcna_modules.csv": "72746699d0520d5f6b0fbc79061b0f81b9b52b6999093889506c4394878d74f0",
+      "results/tables/stage04_entity_verdicts.csv": "5ecec3bfd814b839eac4b64c12002c0c1c1c241ebb843035a964ab34268c951b",
+      "results/tables/stage04_perturbation_matrix.csv": "3cca6443f8f36576cd7e4dfaddcf070ea9d0a47aa262949e46766fca6ce0a596",
+      "src/00_fetch_data.py": "d5efe3277c23b47a4008893c21846c6a0dd8526cd64f83da78d77090b614a233",
+      "src/00b_stage0_5_env_and_inspect.py": "2a8667bf230c9191f4632073c37f956481c3b0a6f9be67c94b549a390e194cfb",
+      "src/01_metadata_forensics.py": "c38dbb2514ff7b6759c649417741515ca5725956f3dac76a159c1e94260b890b",
+      "src/02_survival_ph_and_leakage_audit.py": "2ae0cf1b56a830214348219113bc1458931b4648bf01492fc1ae7d4e073119e7",
+      "src/03_multiomics_wgcna_mofa.py": "65fdaf7211cd180297623dd5a75f629319e630d98c9ba76be8ce3d870c4ed67d",
+      "src/04_hypothesis_audit.py": "00cc87d2f7db11c86b1576ef32c58f9ad7bb311ac69742a4b7c042d08095a991",
+      "src/05_build_report.py": "dfa228070c6ea32e65dc6e8fed8d63758c13395ac17920b95d418d606cc4ba23",
+      "src/reconcile_numbers.py": "cf52e9147152c8e7434b52bf90e57a33ffbb7abdff811ef2cc6232406099f3ea",
+      "src/stats_utils.py": "52278c5472777ed3a3fc2c818315fef612af7da4abc7ade5544bf31e3c7f3744",
+      "tests/test_smoke.py": "f447882c565eef20747df0a97887eace624d1b09741c2c030d9168381ea29c98"
+    },
+    "unresolved_blockers": 0
+  },
+  "discovered_audit_ledgers": {
+    "stage1_forensics": [
+      "results/audits/metadata_forensics_report.json"
+    ],
+    "stage2_hypothesis": [
+      "results/audits/hypothesis_audit_report.json"
+    ],
+    "critic_reports": [
+      "results/audits/reviewer2_critic_report.md"
+    ]
+  },
+  "issues": [
+    {
+      "severity": "MAJOR",
+      "category": "MISSING_DEPENDENCY_IN_MANIFEST",
+      "file": "requirements.txt",
+      "issue": "Module `sksurv` (imported by ['02_survival_ph_and_leakage_audit.py', '03_multiomics_wgcna_mofa.py']) is not declared in requirements.txt/environment.yml/pyproject.toml."
+    }
+  ],
+  "figure_format_audit": {
+    "fig1_metadata_forensics": {
+      "png_kb": 774.5,
+      "has_svg": true,
+      "has_pdf": false
+    },
+    "fig2_survival_leakage_and_ph_audit": {
+      "png_kb": 387.1,
+      "has_svg": true,
+      "has_pdf": false
+    },
+    "fig3_mofa_wgcna_multiomics_audit": {
+      "png_kb": 563.3,
+      "has_svg": true,
+      "has_pdf": false
+    },
+    "fig4_perturbation_and_verdict_audit": {
+      "png_kb": 297.2,
+      "has_svg": true,
+      "has_pdf": false
+    }
+  },
+  "table_sha256_prefix16": {
+    "key_metrics.json": "44e89c0222fbb905",
+    "stage01_forensics_ledger.csv": "d9103d92993a897d",
+    "stage02_h1_cutpoint_audit.csv": "043fa72bf56f4dd5",
+    "stage02_h1_highdim_leakage.csv": "cba037bbae3419b3",
+    "stage02_h2_schoenfeld_and_rescue.csv": "7eec0add35dc6d41",
+    "stage03_mofa_variance_and_confounders.csv": "f7253bd3fc86eb44",
+    "stage03_survival_benchmark_oof.csv": "ee4cb7754f279257",
+    "stage03_wgcna_modules.csv": "72746699d0520d5f",
+    "stage04_entity_verdicts.csv": "5ecec3bfd814b839",
+    "stage04_perturbation_matrix.csv": "3cca6443f8f36576"
+  },
+  "tracked_file_sha256": {
+    ".github/workflows/ci.yml": "9e2a50a752139e60a09741686b136f92262a526358757cf09b0488dafb9a0d6f",
+    ".github/workflows/pages.yml": "68884e39c5ddee70f7398966d5e6fcaa176d7a33f55bd58105d997cfbea672c9",
+    "docs/DATA_PROVENANCE_AND_LICENSE.md": "866e58a57ef11cb9f2163e53e9e6404ad9bccf14ada22a7acc86d3c3ddcca963",
+    "docs/STUDY_DESIGN.md": "b880eae708cfa97fda0b3164be6fd825000c62750ae14e9e32338b9e1ccd5960",
+    "README.md": "de8c67ef32ea659dee12cac61f49f2d4c6c132a16d175a58c965f04c1f693079",
+    "requirements.txt": "f9378577fa49a09488ee82f43970b26e94bd9edecdbb976ae0d456fe7fd9e58b",
+    "results/figures/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/figures/fig1_metadata_forensics.png": "42dcd9d16a2f87fccacb20a3ff9b095c7fe67526c7df857c6139e7314824c3b6",
+    "results/figures/fig1_metadata_forensics.svg": "b853091014870ca0a600d1836b5b220dc4a06930485edbf61417fc5de3856f0c",
+    "results/figures/fig2_survival_leakage_and_ph_audit.png": "1aab71cd79a6e7d6901cd06e92e27bc80afa92f1fa9ef4cd1c2737c06d6abb17",
+    "results/figures/fig2_survival_leakage_and_ph_audit.svg": "c95ae41e62a9c1111bf20ebcf3ee5a0062160498d289fcb21662e8e77d66e7f4",
+    "results/figures/fig3_mofa_wgcna_multiomics_audit.png": "1aa364d12d566722d10f5d083843700847b2a357c4b33edddc731250386e184c",
+    "results/figures/fig3_mofa_wgcna_multiomics_audit.svg": "88eabbad8c2b586408e36c39854ac65c157188f4665a844e8153274eb0f1c693",
+    "results/figures/fig4_perturbation_and_verdict_audit.png": "73b7d5df408f657e8f77034964dd9d42ba663ba6148742630623693255b913d3",
+    "results/figures/fig4_perturbation_and_verdict_audit.svg": "25eed1bceaa9c9b4b4b3e62c4c4af1895c30ebf8df32c20d519feba9eda7cbc8",
+    "results/report.html": "208f0802898a49030569edf1155e1541b5d8617f8c4c18d08434bf61864c2cca",
+    "results/tables/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/tables/key_metrics.json": "44e89c0222fbb905956348a3a053abb4bacb6a49b4d481128805ce783dc95d93",
+    "results/tables/stage01_forensics_ledger.csv": "d9103d92993a897db7493632cbf16a8e334673b24b9d3597e2f8858181e8d099",
+    "results/tables/stage02_h1_cutpoint_audit.csv": "043fa72bf56f4dd5ffad2dc71645f0a5e7b0ce2210185b444743a818d5089e45",
+    "results/tables/stage02_h1_highdim_leakage.csv": "cba037bbae3419b38c114a6806dff0251163302ef0c39bc668c202fab12a0e26",
+    "results/tables/stage02_h2_schoenfeld_and_rescue.csv": "7eec0add35dc6d416a520da076c29c948069b824a00b411b9987de9a9998d35c",
+    "results/tables/stage03_mofa_variance_and_confounders.csv": "f7253bd3fc86eb44491deec8b1581e639adc7d3ddf6ff7d7c74a79434ef0434c",
+    "results/tables/stage03_survival_benchmark_oof.csv": "ee4cb7754f2792573f154d3065e38f72910505c8137c54cdd5934e9a258eba42",
+    "results/tables/stage03_wgcna_modules.csv": "72746699d0520d5f6b0fbc79061b0f81b9b52b6999093889506c4394878d74f0",
+    "results/tables/stage04_entity_verdicts.csv": "5ecec3bfd814b839eac4b64c12002c0c1c1c241ebb843035a964ab34268c951b",
+    "results/tables/stage04_perturbation_matrix.csv": "3cca6443f8f36576cd7e4dfaddcf070ea9d0a47aa262949e46766fca6ce0a596",
+    "src/00_fetch_data.py": "d5efe3277c23b47a4008893c21846c6a0dd8526cd64f83da78d77090b614a233",
+    "src/00b_stage0_5_env_and_inspect.py": "2a8667bf230c9191f4632073c37f956481c3b0a6f9be67c94b549a390e194cfb",
+    "src/01_metadata_forensics.py": "c38dbb2514ff7b6759c649417741515ca5725956f3dac76a159c1e94260b890b",
+    "src/02_survival_ph_and_leakage_audit.py": "2ae0cf1b56a830214348219113bc1458931b4648bf01492fc1ae7d4e073119e7",
+    "src/03_multiomics_wgcna_mofa.py": "65fdaf7211cd180297623dd5a75f629319e630d98c9ba76be8ce3d870c4ed67d",
+    "src/04_hypothesis_audit.py": "00cc87d2f7db11c86b1576ef32c58f9ad7bb311ac69742a4b7c042d08095a991",
+    "src/05_build_report.py": "dfa228070c6ea32e65dc6e8fed8d63758c13395ac17920b95d418d606cc4ba23",
+    "src/reconcile_numbers.py": "cf52e9147152c8e7434b52bf90e57a33ffbb7abdff811ef2cc6232406099f3ea",
+    "src/stats_utils.py": "52278c5472777ed3a3fc2c818315fef612af7da4abc7ade5544bf31e3c7f3744",
+    "tests/test_smoke.py": "f447882c565eef20747df0a97887eace624d1b09741c2c030d9168381ea29c98"
+  },
+  "ground_truth_snapshots": {
+    "key_metrics.json": {
+      "schema_version": "3.0",
+      "generated_at_utc": "2026-12-30T18:58:52.789417+00:00",
+      "dataset": {
+        "name": "TCGA-BRCA (UCSC Xena Pan-Cancer Atlas & TCGA-BRCA Hubs)",
+        "pmids": [
+          "32444850",
+          "29625048",
+          "29625055"
+        ],
+        "n_locked_files": 6,
+        "total_raw_bytes": 71555138,
+        "total_raw_mib": 68.24
+      },
+      "cohort": {
+        "all_brca_cdr_rows": 1236,
+        "primary_01_patients": 1097,
+        "solid_normal_11_separated": 132,
+        "metastatic_06_separated": 7,
+        "clean_os_eligible": 1078,
+        "clean_os_events": 151,
+        "clean_pfi_eligible": 1078,
+        "clean_pfi_events": 145,
+        "aligned_3omics_n": 717,
+        "aligned_3omics_os_events": 106,
+        "aligned_3omics_pfi_events": 100,
+        "benchmark_complete_case_n": 662,
+        "sex_auroc": 1.0,
+        "sex_discordant_n": 0,
+        "esr1_er_ihc_auroc": 0.9586,
+        "rppa_eralpha_er_ihc_auroc": 0.9573,
+        "er_discordant_n": 24,
+        "rppa_tss_cramers_v": 0.5141,
+        "rppa_tss_p": 2.265690218854164e-50,
+        "tss_er_cramers_v": 0.4296,
+        "tss_os_cramers_v": 0.3803
+      },
+      "peak_ram_gb": {
+        "stage0_5_preflight": 0.0934,
+        "stage01_forensics": 0.3257,
+        "stage02_survival": 0.3068,
+        "stage03_multiomics": 0.4744,
+        "stage04_hypothesis": 0.236,
+        "max_peak_rss_gb": 0.4744,
+        "budget_limit_gb": 10.0
+      },
+      "h1_leakage": {
+        "cutpoint_os_naive_fpr": 0.28,
+        "cutpoint_os_oof_fpr": 0.11,
+        "cutpoint_pfi_naive_fpr": 0.245,
+        "cutpoint_pfi_oof_fpr": 0.155,
+        "hd_os_real_leaky_c": 0.7156,
+        "hd_os_real_nested_c": 0.6259,
+        "hd_os_perm_leaky_med_c": 0.6339,
+        "hd_os_perm_nested_med_c": 0.4967,
+        "hd_pfi_real_leaky_c": 0.6875,
+        "hd_pfi_real_nested_c": 0.6227,
+        "hd_pfi_perm_leaky_med_c": 0.6525,
+        "hd_pfi_perm_nested_med_c": 0.4972
+      },
+      "h2_schoenfeld": {
+        "os_er_schoenfeld_p": 0.021540856592285176,
+        "os_er_hr_full": 1.8758,
+        "os_er_hr_early_0_5yr": 2.4627,
+        "os_er_hr_late_gt_5yr": 0.8725,
+        "os_late_n": 241,
+        "os_late_events": 44,
+        "pfi_er_schoenfeld_p": 0.012780006076243413,
+        "pfi_er_hr_full": 1.9397,
+        "pfi_er_hr_early_0_5yr": 2.4296,
+        "pfi_er_hr_late_gt_5yr": 0.385,
+        "pfi_late_n": 217,
+        "pfi_late_events": 21,
+        "pfi_late_age_hr": 0.4876,
+        "pfi_late_age_p": 0.0104113717428167
+      },
+      "h3_multiomics": {
+        "mofa_active_factors": 9,
+        "mofa_max_tss_r2": 0.0627,
+        "wgcna_chosen_beta": 12,
+        "wgcna_scale_free_r2": 0.9652,
+        "wgcna_n_modules": 4,
+        "os_clinical_c": 0.7396,
+        "os_clinical_ipcw": 0.7166,
+        "os_clinical_brier5y": 0.1306,
+        "os_mofa_c": 0.7195,
+        "os_mofa_delta_c": -0.02,
+        "os_mofa_nb_p": 0.23067218587360833,
+        "os_wgcna_c": 0.7334,
+        "os_indpca_c": 0.7239,
+        "pfi_clinical_c": 0.6165,
+        "pfi_clinical_ipcw": 0.6148,
+        "pfi_clinical_brier5y": 0.157,
+        "pfi_mofa_c": 0.6621,
+        "pfi_mofa_delta_c": 0.0457,
+        "pfi_mofa_nb_p": 0.12112993389645788,
+        "pfi_wgcna_c": 0.6735,
+        "pfi_wgcna_delta_c": 0.057,
+        "pfi_wgcna_nb_p": 0.0618673222863401,
+        "pfi_indpca_c": 0.6764,
+        "pfi_indpca_delta_c": 0.0599,
+        "pfi_indpca_nb_p": 0.10889100104635592,
+        "pfi_wgcna_ipcw": 0.6546,
+        "pfi_wgcna_brier5y": 0.1527
+      },
+      "verdict_counts": {
+        "ROBUST": 3,
+        "FRAGILE": 3,
+        "CONTEXT_OR_PROXY_DEPENDENT": 2
+      }
+    }
+  }
+}

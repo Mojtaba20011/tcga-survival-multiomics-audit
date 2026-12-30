@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large archives & multi-omics matrices (> 20 MB / reproducible via 00_fetch_data.py)
+*.tar.gz
+*.tgz
+*.zip
+*.gz
+*.h5
+*.h5ad
+*.loom
+*.rds
+*.rds.gz
+*.parquet
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/manifest_sha256.json
+data/processed/*
+!data/processed/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Internal oral-defense / Reviewer #2 notes (local-only)
+*reviewer2_critic_report*.md

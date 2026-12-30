@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCGA-BRCA Survival Modeling, Leakage, and Multi-Omics Integration Audit</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.58;
+    color: #4f4f4f;
+    background: #e7e7e7;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    margin: 0 auto;
+    padding: 44px 22px 56px;
+    max-width: 760px;
+  }
+  a { color: #d5000d; text-decoration: none; }
+  a:hover { color: #c5000c; text-decoration: underline; }
+  h1, h2, h3 { color: #303030; font-weight: bold; line-height: 1.25; }
+  h1 { font-size: 29px; margin: 0 0 12px; }
+  h2 { font-size: 21px; margin: 34px 0 10px; scroll-margin-top: 18px; }
+  h3 { font-size: 17px; margin: 22px 0 8px; }
+  p { margin: 10px 0 16px; text-align: justify; text-justify: inter-word; }
+  ul { margin: 8px 0 16px; padding-left: 22px; }
+  li { margin: 5px 0; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+    font-size: 0.92em;
+    color: #222;
+    background: transparent;
+    border: none;
+    padding: 0;
+    text-shadow: none;
+  }
+  .doc-title-block { text-align: center; margin-bottom: 26px; }
+  .doc-title-block h1 { text-align: center; margin-bottom: 12px; }
+  .doc-author { font-size: 15px; color: #303030; margin: 4px 0; }
+  .doc-affiliation { font-size: 14px; color: #555; margin: 2px 0; }
+  .doc-date { font-size: 14px; color: #555; margin: 12px 0 0; }
+  .print-link {
+    margin-left: 10px; cursor: pointer; background: none; border: none; padding: 0;
+    font: inherit; color: #d5000d; text-shadow: none;
+  }
+  .print-link:hover { text-decoration: underline; }
+  .toc { margin: 18px 0 26px; line-height: 1.75; }
+  .alert {
+    background: #f8f8f8;
+    border: 1px solid #bababa;
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin: 18px 0;
+    text-shadow: none;
+  }
+  .alert strong { color: #222; }
+  .table-wrap { overflow-x: auto; margin: 16px 0 22px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid #d4d4d4;
+    background: #f8f8f8;
+    font-size: 12.6px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: none;
+  }
+  th, td { padding: 7px 8px; border-bottom: 1px solid #d4d4d4; text-align: left; vertical-align: top; }
+  th { background: #efefef; color: #222; font-weight: bold; }
+  tr:last-child td { border-bottom: none; }
+  figure { margin: 20px 0 24px; text-align: center; }
+  figure img {
+    width: 100%; height: auto; border: 1px solid #c6c6c6; border-radius: 3px;
+    background: #fff; cursor: zoom-in;
+  }
+  figcaption { font-size: 13px; color: #555; margin-top: 8px; text-align: left; line-height: 1.45; }
+  .badge {
+    display: inline-block; padding: 2px 7px; border-radius: 3px; font-size: 10.5px;
+    font-weight: bold; letter-spacing: 0.02em; text-shadow: none; white-space: nowrap;
+  }
+  .badge.robust { background: #e1f4ec; color: #0a6345; border: 1px solid #9fd7bf; }
+  .badge.context { background: #e3f2fa; color: #0b5d85; border: 1px solid #9ecae1; }
+  .badge.fragile { background: #fdf3dc; color: #8a5a00; border: 1px solid #e6c67c; }
+  .badge.artifact { background: #fce6e1; color: #8c2312; border: 1px solid #e0a599; }
+  .lightbox {
+    display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85);
+    z-index: 9999; align-items: center; justify-content: center; padding: 24px;
+    cursor: zoom-out; text-shadow: none;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 94vh; background: #fff; border-radius: 4px; }
+  .doc-footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid #bababa; font-size: 13px; color: #555; }
+  @media print {
+    body { background: #fff; color: #111; text-shadow: none; max-width: 100%; padding: 0; }
+    .print-link, .lightbox { display: none !important; }
+    figure img { break-inside: avoid; }
+    table { break-inside: avoid; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="doc-title-block">
+  <h1>TCGA-BRCA Survival Modeling, Leakage, and Multi-Omics Integration Audit</h1>
+  <p class="doc-author"><b>Mojtaba Rahmati</b> (<a href="mailto:mojtaba.rahmati.2001@gmail.com">mojtaba.rahmati.2001@gmail.com</a>)</p>
+  <p class="doc-affiliation">Sources: UCSC Xena Pan-Cancer Atlas &amp; TCGA-BRCA Hubs (<code>6</code> checksum-locked files, <code>68.24</code> MiB)</p>
+  <p class="doc-affiliation">PMID <code>32444850</code> (Xena) &middot; PMID <code>29625048</code> (PanCanAtlas) &middot; PMID <code>29625055</code> (TCGA-CDR)</p>
+  <p class="doc-date">Reproducible Survival &amp; Multi-Omics Audit &middot; <code>1,097</code> primary tumors &middot; <code>717</code> 3-omics patients
+    <button type="button" class="print-link" onclick="window.print()">Print / Save PDF</button>
+  </p>
+</div>
+
+<p><strong>Summary.</strong> We audited survival modeling and three-modality integration (<code>mRNA HiSeqV2</code>, <code>RPPA_RBN</code> proteomics, and <code>GISTIC2 CNA</code>) in open-access TCGA breast cancer data from UCSC Xena. Pre-modeling forensics separated <code>132</code> solid tissue normal (<code>-11</code>) and <code>7</code> metastatic (<code>-06</code>) rows from <code>1,097</code> unique primary tumors (<code>-01</code>), verified zero within-patient contradictions, confirmed transcriptomic sex concordance (<code>AUROC = 1.0000</code>, <code>0</code> swaps), confirmed ER concordance across both mRNA (<code>ESR1 AUROC = 0.9586</code>) and proteomics (<code>RPPA ERALPHA AUROC = 0.9573</code>), and flagged strong Tissue Source Site (<code>TSS</code>) selection bias in RPPA availability (<code>Cramer's V = 0.514</code>, <code>p = 2.27e-50</code>). Under permutation nulls, naive in-sample cutpoint search inflated false-positive rates to <code>28.0%</code> (<code>OS</code>) and <code>24.5%</code> (<code>PFI</code>), while pre-split high-dimensional screening produced median null C-indices of <code>0.6339</code> (<code>OS</code>) and <code>0.6525</code> (<code>PFI</code>) compared with <code>0.4967</code> and <code>0.4972</code> under nested cross-validation. Standard Cox regression violated proportional hazards for ER-negative status on both <code>OS</code> (<code>Schoenfeld p = 0.0215</code>) and <code>PFI</code> (<code>p = 0.0128</code>), with hazard ratios attenuating after 5 years (<code>OS: 2.46 to 0.87</code>; <code>PFI: 2.43 to 0.39</code>). In upgraded <code>5&times;5</code> out-of-fold benchmarking (<code>n = 662</code>, 4-level AJCC stage baseline, inner-CV penalty tuning, leak-free <code>Inductive PCA</code>), multi-omics point estimates improved <code>PFI</code> (<code>0.6165</code> to <code>0.6621&ndash;0.6764</code>; <code>Brier5y 0.1570 to 0.1527</code>) but none cleared <code>p &lt; 0.05</code> under the Nadeau&ndash;Bengio (2003) corrected resampled t-test (<code>NB p = 0.0619&ndash;0.1211</code>), and <code>OS</code> showed no gain over <code>Age + 4-Stage</code> (<code>0.7396</code>).</p>
+
+<div class="toc">
+  <strong>Table of contents:</strong>
+  <a href="#sec1">1. Provenance &amp; Metadata Forensics</a> &middot;
+  <a href="#sec2">2. Leakage &amp; Proportional Hazards Audit (H1&ndash;H2)</a> &middot;
+  <a href="#sec3">3. Multi-Omics Integration: MOFA+ &amp; WGCNA (H3)</a> &middot;
+  <a href="#sec4">4. Perturbation Audit &amp; 4-Tier Verdicts (H4)</a> &middot;
+  <a href="#sec5">5. Limitations and Untested Space</a>
+</div>
+
+<h2 id="sec1">1. Provenance &amp; Metadata Forensics</h2>
+<p>Six public files were downloaded from the UCSC Xena Pan-Cancer Atlas and TCGA-BRCA Hubs and verified by exact byte size and SHA-256 digest in <code>data/raw/manifest_sha256.json</code> (total <code>71,555,138</code> bytes). Peak host memory remained at or below <code>0.4744 GiB</code> across every stage, well inside the <code>10.0 GiB</code> budget.</p>
+
+<div class="alert">
+  <strong>Key Pre-Modeling Findings:</strong>
+  <ul>
+    <li><strong>Unit of independence:</strong> <code>1,236</code> TCGA-CDR BRCA rows map to <code>1,097</code> unique primary tumors (<code>-01</code>), <code>132</code> solid tissue normals (<code>-11</code>), and <code>7</code> metastatic samples (<code>-06</code>).</li>
+    <li><strong>Orthogonal identity checks:</strong> Zero within-patient contradictions across <code>135</code> multi-sample patients. Transcriptomic sex verification achieved <code>AUROC = 1.0000</code> (<code>0</code> swaps). Clinical ER IHC matched both <code>ESR1</code> mRNA (<code>AUROC = 0.9586</code>) and <code>RPPA</code> <code>ERALPHA</code> protein (<code>AUROC = 0.9573</code>); <code>24</code> discordant records were flagged explicitly.</li>
+    <li><strong>Selection bias and confounding:</strong> RPPA availability strongly depended on <code>TSS</code> (<code>Cramer's V = 0.514</code>, <code>p = 2.27e-50</code>) and subtype (<code>V = 0.168</code>, <code>p = 9.47e-06</code>), although marginal survival differences were flat (<code>OS p = 0.6991</code>; <code>PFI p = 0.8781</code>).</li>
+  </ul>
+</div>
+
+<figure>
+  <img src="figures/fig1_metadata_forensics.png" alt="Stage 01 metadata forensics, sex check, mRNA PCA, and TSS confounding">
+  <figcaption><strong>Figure 1.</strong> Pre-modeling forensics across <code>n = 1,097</code> TCGA-BRCA primary tumors. <strong>A.</strong> Sample deduplication and modality overlap. <strong>B.</strong> Transcriptomic sex check (<code>AUROC = 1.0000</code>, <code>0</code> swaps), <code>ESR1</code> mRNA, and <code>RPPA ERALPHA</code> concordance with ER IHC. <strong>C.</strong> PCA of top <code>2,000</code> variable mRNA genes colored by PAM50 subtype (<code>PC1 R&sup2; = 0.82</code>). <strong>D.</strong> <code>Cramer's V</code> effect sizes for <code>TSS</code> confounding and RPPA selection bias.</figcaption>
+</figure>
+
+<h2 id="sec2">2. Leakage &amp; Proportional Hazards Audit (H1&ndash;H2)</h2>
+<p>On the clean primary cohort (<code>n = 1,078</code> eligible for <code>OS</code> with <code>151</code> events and <code>PFI</code> with <code>145</code> events), we quantified optimism from in-sample cutpoint search and pre-split high-dimensional screening, then audited proportional hazards assumptions.</p>
+
+<div class="table-wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Audit Test</th>
+      <th>Endpoint</th>
+      <th>Naive / Leaky</th>
+      <th>Strict OOF / Nested</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>MKI67 Cutpoint Null (200 perms)</td>
+      <td>OS</td>
+      <td>28.0% FPR (med C=0.5305)</td>
+      <td>11.0% FPR (med C=0.5023)</td>
+    </tr>
+    <tr>
+      <td>MKI67 Cutpoint Null (200 perms)</td>
+      <td>PFI</td>
+      <td>24.5% FPR (med C=0.5305)</td>
+      <td>15.5% FPR (med C=0.4980)</td>
+    </tr>
+    <tr>
+      <td>High-Dim Screening, Real Cohort</td>
+      <td>OS</td>
+      <td>C = 0.7156</td>
+      <td>C = 0.6259 (gap +0.0897)</td>
+    </tr>
+    <tr>
+      <td>High-Dim Screening, Real Cohort</td>
+      <td>PFI</td>
+      <td>C = 0.6875</td>
+      <td>C = 0.6227 (gap +0.0649)</td>
+    </tr>
+    <tr>
+      <td>High-Dim Screening, Null (25 perms)</td>
+      <td>OS</td>
+      <td>med C = 0.6339</td>
+      <td>med C = 0.4967</td>
+    </tr>
+    <tr>
+      <td>High-Dim Screening, Null (25 perms)</td>
+      <td>PFI</td>
+      <td>med C = 0.6525</td>
+      <td>med C = 0.4972</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Table 2 lists the naive in-sample minimum-p cutpoint versus stratified 5-fold out-of-fold evaluation for 10 canonical breast cancer genes on <code>OS</code>.</p>
+<div class="table-wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Gene (OS)</th>
+      <th>Naive min-p</th>
+      <th>Naive C</th>
+      <th>OOF p</th>
+      <th>OOF C</th>
+      <th>Optimism</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>MKI67</td>
+      <td>0.2386</td>
+      <td>0.538</td>
+      <td>0.1646</td>
+      <td>0.483</td>
+      <td>+0.055</td>
+    </tr>
+    <tr>
+      <td>ESR1</td>
+      <td>0.1277</td>
+      <td>0.503</td>
+      <td>0.1765</td>
+      <td>0.456</td>
+      <td>+0.047</td>
+    </tr>
+    <tr>
+      <td>ERBB2</td>
+      <td>0.1335</td>
+      <td>0.527</td>
+      <td>0.4208</td>
+      <td>0.513</td>
+      <td>+0.013</td>
+    </tr>
+    <tr>
+      <td>TP53</td>
+      <td>0.0116</td>
+      <td>0.532</td>
+      <td>0.0649</td>
+      <td>0.512</td>
+      <td>+0.019</td>
+    </tr>
+    <tr>
+      <td>PTEN</td>
+      <td>0.3135</td>
+      <td>0.509</td>
+      <td>0.4719</td>
+      <td>0.495</td>
+      <td>+0.013</td>
+    </tr>
+    <tr>
+      <td>BRCA1</td>
+      <td>0.0276</td>
+      <td>0.537</td>
+      <td>0.7833</td>
+      <td>0.502</td>
+      <td>+0.036</td>
+    </tr>
+    <tr>
+      <td>AURKA</td>
+      <td>0.1228</td>
+      <td>0.559</td>
+      <td>0.7503</td>
+      <td>0.557</td>
+      <td>+0.002</td>
+    </tr>
+    <tr>
+      <td>FOXM1</td>
+      <td>0.0309</td>
+      <td>0.571</td>
+      <td>0.2164</td>
+      <td>0.547</td>
+      <td>+0.025</td>
+    </tr>
+    <tr>
+      <td>BCL2</td>
+      <td>0.0012</td>
+      <td>0.594</td>
+      <td>0.0137</td>
+      <td>0.591</td>
+      <td>+0.004</td>
+    </tr>
+    <tr>
+      <td>CD8A</td>
+      <td>0.0019</td>
+      <td>0.574</td>
+      <td>0.0130</td>
+      <td>0.567</td>
+      <td>+0.007</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Multivariable Cox regression adjusted for standardized age and stage (<code>Stage III/IV</code> vs. <code>I/II</code>, <code>n = 1,006</code>) rejected proportional hazards for ER-negative status on both <code>OS</code> (<code>p = 0.0215</code>) and <code>PFI</code> (<code>p = 0.0128</code>). Stratifying by ER resolved <code>stage_high</code> (<code>OS p = 0.7870</code>, <code>PFI p = 0.4376</code>) but did not resolve <code>age_z</code> (<code>OS p = 0.0034</code>, <code>PFI p = 0.0034</code>). In the PAM50 model, <code>Basal</code> vs. <code>LumA</code> also violated PH (<code>OS p = 0.0024</code>, <code>PFI p = 0.0052</code>). Past the 5-year landmark (<code>21</code> <code>PFI</code> events, <code>44</code> <code>OS</code> events), age exhibited an inverted association on <code>PFI</code> (<code>HR = 0.49</code>, <code>p = 0.0104</code>) in contrast to strong positive mortality risk on <code>OS</code>, reflecting competing non-cancer mortality.</p>
+
+<div class="table-wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model Window</th>
+      <th>Endpoint</th>
+      <th>n (events)</th>
+      <th>ER- HR (95% CI)</th>
+      <th>Wald p</th>
+      <th>Schoenfeld p</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>cox_er_clinical</td>
+      <td>OS</td>
+      <td>1006 (131)</td>
+      <td>1.88 (1.28&ndash;2.74)</td>
+      <td>0.0011</td>
+      <td>0.0215</td>
+    </tr>
+    <tr>
+      <td>cox_early_0_5yr</td>
+      <td>OS</td>
+      <td>1006 (87)</td>
+      <td>2.46 (1.59&ndash;3.82)</td>
+      <td>5.62e-05</td>
+      <td>0.5196</td>
+    </tr>
+    <tr>
+      <td>cox_late_gt_5yr</td>
+      <td>OS</td>
+      <td>241 (44)</td>
+      <td>0.87 (0.39&ndash;1.98)</td>
+      <td>0.7439</td>
+      <td>0.3622</td>
+    </tr>
+    <tr>
+      <td>cox_er_clinical</td>
+      <td>PFI</td>
+      <td>1006 (130)</td>
+      <td>1.94 (1.34&ndash;2.80)</td>
+      <td>4.21e-04</td>
+      <td>0.0128</td>
+    </tr>
+    <tr>
+      <td>cox_early_0_5yr</td>
+      <td>PFI</td>
+      <td>1006 (109)</td>
+      <td>2.43 (1.64&ndash;3.59)</td>
+      <td>8.27e-06</td>
+      <td>0.3839</td>
+    </tr>
+    <tr>
+      <td>cox_late_gt_5yr</td>
+      <td>PFI</td>
+      <td>217 (21)</td>
+      <td>0.39 (0.09&ndash;1.67)</td>
+      <td>0.2017</td>
+      <td>0.7782</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<figure>
+  <img src="figures/fig2_survival_leakage_and_ph_audit.png" alt="Stage 02 cutpoint permutation null, high-dimensional screening leakage, KM curve, and time-split ER hazard ratios">
+  <figcaption><strong>Figure 2.</strong> Survival leakage and proportional hazards audit. <strong>A.</strong> False-positive rates across <code>200</code> survival-label permutations of <code>MKI67</code>. <strong>B.</strong> High-dimensional <code>CoxnetSurvivalAnalysis</code> C-index under leaky pre-split screening versus nested screening across real data and <code>25</code> null permutations. <strong>C.</strong> Kaplan-Meier <code>PFI</code> curves by ER IHC status with the 5-year landmark. <strong>D.</strong> Early (<code>0&ndash;5 yr</code>) versus late (<code>&gt;5 yr</code>) adjusted ER-negative hazard ratios.</figcaption>
+</figure>
+
+<h2 id="sec3">3. Multi-Omics Integration: MOFA+ &amp; WGCNA (H3)</h2>
+<p>Aligning all three modalities on clean primary tumors yielded <code>n = 717</code> patients (<code>106</code> <code>OS</code> events, <code>100</code> <code>PFI</code> events). <code>MOFA+</code> converged to <code>9</code> active factors with low <code>TSS</code> confounding (maximum <code>TSS R&sup2; = 0.0627</code>). <code>MOFA_F1</code> and <code>MOFA_F2</code> captured copy-number variance (<code>25.2%</code> and <code>15.2%</code> CNA variance explained), <code>MOFA_F7</code> captured the luminal/ER axis (<code>Subtype R&sup2; = 0.53</code>), <code>MOFA_F8</code> captured immune infiltration (<code>Immune R&sup2; = 0.59</code>), and post-hoc factor <code>MOFA_F9</code> explained <code>4.46%</code> summed variance (<code>OS adj. HR = 0.76</code>, <code>FDR = 0.0410</code>; <code>PFI FDR = 0.0605</code>).</p>
+
+<div class="table-wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Factor</th>
+      <th>mRNA / RPPA / CNA (%)</th>
+      <th>Subtype R&sup2;</th>
+      <th>Immune R&sup2;</th>
+      <th>TSS R&sup2;</th>
+      <th>OS HR (FDR)</th>
+      <th>PFI HR (FDR)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>MOFA_F1</td>
+      <td>2.3 / 1.1 / 25.2</td>
+      <td>0.18</td>
+      <td>0.01</td>
+      <td>0.05</td>
+      <td>1.04 (0.7464)</td>
+      <td>0.86 (0.2945)</td>
+    </tr>
+    <tr>
+      <td>MOFA_F2</td>
+      <td>0.4 / 0.3 / 15.2</td>
+      <td>0.06</td>
+      <td>0.00</td>
+      <td>0.03</td>
+      <td>0.95 (0.7392)</td>
+      <td>1.02 (0.8770)</td>
+    </tr>
+    <tr>
+      <td>MOFA_F3</td>
+      <td>4.1 / 1.8 / 5.8</td>
+      <td>0.23</td>
+      <td>0.06</td>
+      <td>0.06</td>
+      <td>0.84 (0.2821)</td>
+      <td>0.93 (0.5674)</td>
+    </tr>
+    <tr>
+      <td>MOFA_F4</td>
+      <td>2.5 / 0.9 / 6.0</td>
+      <td>0.06</td>
+      <td>0.11</td>
+      <td>0.03</td>
+      <td>0.90 (0.4770)</td>
+      <td>0.79 (0.0605)</td>
+    </tr>
+    <tr>
+      <td>MOFA_F5</td>
+      <td>0.3 / 0.2 / 6.9</td>
+      <td>0.03</td>
+      <td>0.00</td>
+      <td>0.01</td>
+      <td>1.13 (0.4770)</td>
+      <td>0.90 (0.4656)</td>
+    </tr>
+    <tr>
+      <td>MOFA_F6</td>
+      <td>4.6 / 1.4 / 1.2</td>
+      <td>0.38</td>
+      <td>0.09</td>
+      <td>0.05</td>
+      <td>0.91 (0.5459)</td>
+      <td>0.88 (0.3888)</td>
+    </tr>
+    <tr>
+      <td>MOFA_F7</td>
+      <td>7.6 / 2.4 / 1.5</td>
+      <td>0.53</td>
+      <td>0.00</td>
+      <td>0.02</td>
+      <td>0.86 (0.4695)</td>
+      <td>0.85 (0.2945)</td>
+    </tr>
+    <tr>
+      <td>MOFA_F8</td>
+      <td>7.0 / 2.7 / 0.3</td>
+      <td>0.26</td>
+      <td>0.59</td>
+      <td>0.04</td>
+      <td>0.97 (0.7464)</td>
+      <td>1.02 (0.8770)</td>
+    </tr>
+    <tr>
+      <td>MOFA_F9</td>
+      <td>1.2 / 0.7 / 2.5</td>
+      <td>0.13</td>
+      <td>0.05</td>
+      <td>0.02</td>
+      <td>0.76 (0.0410)</td>
+      <td>0.77 (0.0605)</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Signed WGCNA selected soft-threshold power <code>&beta; = 12</code> (scale-free fit <code>R&sup2; = 0.9652</code>) and assigned <code>1,426</code> genes into <code>4</code> modules (<code>574</code> in <code>ME0</code>). <code>ME2</code> (<code>471</code> genes; hub genes <code>AGR3, ESR1, MLPH, C6orf97, TBC1D9</code>) tracked subtype (<code>R&sup2; = 0.85</code>) and showed stronger protective association after non-circular <code>LOMO</code> immune and stromal adjustment (<code>OS HR = 0.74</code>, <code>p = 0.0019</code>; <code>PFI HR = 0.71</code>, <code>p = 6.39e-04</code>), consistent with microenvironment suppression, yet attenuated after ER IHC adjustment. <code>ME3</code> (<code>62</code> genes) tracked stromal infiltration (<code>R&sup2; = 0.75</code>).</p>
+
+<div class="table-wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Module</th>
+      <th>Genes</th>
+      <th>Top Hub Genes (kME)</th>
+      <th>Subtype R&sup2;</th>
+      <th>Immune / Stromal R&sup2;</th>
+      <th>OS HR (p)</th>
+      <th>PFI HR (p)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ME1</td>
+      <td>849</td>
+      <td>BCL11A, SFRP1, RGMA, S100B, HLA-DOB</td>
+      <td>0.50</td>
+      <td>0.36 / 0.02</td>
+      <td>0.87 (0.1916)</td>
+      <td>0.90 (0.3292)</td>
+    </tr>
+    <tr>
+      <td>ME2</td>
+      <td>471</td>
+      <td>AGR3, ESR1, MLPH, C6orf97, TBC1D9</td>
+      <td>0.85</td>
+      <td>0.04 / 0.03</td>
+      <td>0.83 (0.0493)</td>
+      <td>0.80 (0.0202)</td>
+    </tr>
+    <tr>
+      <td>ME3</td>
+      <td>62</td>
+      <td>LRRC15, COL10A1, ASPN, TMEM90B, SLC24A2</td>
+      <td>0.15</td>
+      <td>0.00 / 0.75</td>
+      <td>1.12 (0.2706)</td>
+      <td>1.10 (0.3411)</td>
+    </tr>
+    <tr>
+      <td>ME4</td>
+      <td>44</td>
+      <td>CPLX2, RUNDC3A, UNC13A, SEZ6, SYT4</td>
+      <td>0.01</td>
+      <td>0.01 / 0.04</td>
+      <td>1.05 (0.6014)</td>
+      <td>1.07 (0.4908)</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>To prevent optimistic benchmarking, we upgraded the <code>5&times;5</code> repeated stratified CV (<code>n = 662</code>) to use (1) a full 4-level AJCC clinical stage baseline (<code>Clinical (Age+4-Stage)</code>), (2) 3-fold inner-CV <code>alpha</code> tuning for <code>CoxnetSurvivalAnalysis</code>, (3) fully leak-free <code>Inductive PCA</code> (variance filtering, scaling, and PCA fitted strictly inside each training fold on full <code>20,530</code> mRNA and <code>24,776</code> CNA features), (4) <code>Uno's IPCW C-index</code> and <code>5-year Brier Score</code>, and (5) the Nadeau&ndash;Bengio (2003) corrected resampled paired t-test. Although multi-omics point estimates improved <code>PFI</code> discrimination and calibration modestly, none cleared <code>p &lt; 0.05</code> after correcting for split overlap.</p>
+
+<div class="table-wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model (25 OOF Splits, inner-CV &alpha;)</th>
+      <th>OS C-index (NB p)</th>
+      <th>OS IPCW / Brier5y</th>
+      <th>PFI C-index (NB p)</th>
+      <th>PFI IPCW / Brier5y</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Clinical (Age+4-Stage)</td>
+      <td>0.7396 (1.0000)</td>
+      <td>0.7166 / 0.1306</td>
+      <td>0.6165 (1.0000)</td>
+      <td>0.6148 / 0.1570</td>
+    </tr>
+    <tr>
+      <td>Clinical + ER + PAM50</td>
+      <td>0.7336 (0.7105)</td>
+      <td>0.7150 / 0.1327</td>
+      <td>0.6227 (0.7073)</td>
+      <td>0.6171 / 0.1563</td>
+    </tr>
+    <tr>
+      <td>MOFA+ Only</td>
+      <td>0.5559 (2.63e-04)</td>
+      <td>0.5364 / 0.1445</td>
+      <td>0.6078 (0.8876)</td>
+      <td>0.5615 / 0.1625</td>
+    </tr>
+    <tr>
+      <td>Clinical + MOFA+</td>
+      <td>0.7195 (0.2307)</td>
+      <td>0.7064 / 0.1335</td>
+      <td>0.6621 (0.1211)</td>
+      <td>0.6377 / 0.1563</td>
+    </tr>
+    <tr>
+      <td>Clinical + WGCNA MEs</td>
+      <td>0.7334 (0.7941)</td>
+      <td>0.7164 / 0.1315</td>
+      <td>0.6735 (0.0619)</td>
+      <td>0.6546 / 0.1527</td>
+    </tr>
+    <tr>
+      <td>Clinical + Inductive PCA</td>
+      <td>0.7239 (0.4241)</td>
+      <td>0.6975 / 0.1342</td>
+      <td>0.6764 (0.1089)</td>
+      <td>0.6474 / 0.1564</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<figure>
+  <img src="figures/fig3_mofa_wgcna_multiomics_audit.png" alt="Stage 03 MOFA+ variance explained, factor drivers, WGCNA forest plot, and upgraded 5x5 OOF survival benchmark">
+  <figcaption><strong>Figure 3.</strong> Multi-omics integration and upgraded survival benchmarking. <strong>A.</strong> Per-view variance explained (<code>R&sup2;%</code>) by <code>9</code> active <code>MOFA+</code> factors. <strong>B.</strong> Factor variance explained by biology versus <code>TSS</code>. <strong>C.</strong> Age- and stage-adjusted hazard ratios for WGCNA module eigengenes and top <code>MOFA+</code> factors. <strong>D.</strong> Repeated <code>5&times;5</code> OOF Harrell's C-index with inner-CV <code>&alpha;</code> tuning against the <code>Clinical (Age+4-Stage)</code> baseline.</figcaption>
+</figure>
+
+<h2 id="sec4">4. Perturbation Audit &amp; 4-Tier Verdicts (H4)</h2>
+<p>We evaluated five perturbation families (<code>P1&ndash;P5</code>) across endpoints (<code>OS</code>, <code>PFI</code>, <code>DSS</code>), RPPA subset selection, <code>TSS</code> stratification and leave-one-largest-site-out (<code>TSS=BH</code>), QC/missingness choices, and non-circular <code>LOMO</code> immune/stromal adjustment. Only claims passing 100% of applicable checks with consistent direction and significance received <code>ROBUST</code>.</p>
+
+<div class="table-wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Claim / Entity</th>
+      <th>Checks</th>
+      <th>Verdict</th>
+      <th>Evidence Summary</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>H1: Naive cutpoint & pre-split screening inflate null performance</td>
+      <td>4/4</td>
+      <td><span class="badge robust">ROBUST</span></td>
+      <td>Cutpoint null FPR OS 28.0%->11.0%; High-dim perm C OS 0.634->0.497, PFI 0.652->0.497.</td>
+    </tr>
+    <tr>
+      <td>H2: ER-negative violates Cox PH & attenuates past 5 years</td>
+      <td>4/4</td>
+      <td><span class="badge robust">ROBUST</span></td>
+      <td>OS PH p=0.0215 (HR 2.46->0.87), PFI PH p=0.0128 (HR 2.43->0.39); RPPA subset PH p OS=0.0246, PFI=0.0324.</td>
+    </tr>
+    <tr>
+      <td>H3: Multi-omics adds OOF C-index over Age+4-Stage baseline</td>
+      <td>0/2 NB p<0.05</td>
+      <td><span class="badge fragile">FRAGILE</span></td>
+      <td>Under honest Age+4-Stage baseline and Nadeau-Bengio corrected t-test, incremental OOF deltas do not clear p<0.05 (PFI MOFA+ dC=+0.0457, NB p=0.121; PFI Inductive PCA dC=+0.0599, NB p=0.109; OS MOFA+ NB p=0.231).</td>
+    </tr>
+    <tr>
+      <td>H4: Conclusions depend on endpoint, RPPA subset & TSS control</td>
+      <td>5/5 families</td>
+      <td><span class="badge context">CONTEXT DEPENDENT</span></td>
+      <td>ER- HR attenuates on RPPA subset (OS p=0.074, PFI p=0.056) and multi-omics gain holds for PFI but not OS; Stage III/IV stays ROBUST (17/17).</td>
+    </tr>
+    <tr>
+      <td>Stage III/IV vs Stage I/II (adjusted)</td>
+      <td>17/17</td>
+      <td><span class="badge robust">ROBUST</span></td>
+      <td>Passed 17/17 perturbations with consistent direction and p<0.05.</td>
+    </tr>
+    <tr>
+      <td>Age at diagnosis (per 1 SD, adjusted)</td>
+      <td>19/19</td>
+      <td><span class="badge fragile">FRAGILE</span></td>
+      <td>Consistent direction (19/19), nominal p<0.05 in 10/19 perturbations.</td>
+    </tr>
+    <tr>
+      <td>Top MOFA+ factor (MOFA_F9, protective axis)</td>
+      <td>17/17</td>
+      <td><span class="badge fragile">FRAGILE</span></td>
+      <td>Consistent direction (17/17), nominal p<0.05 in 16/17 perturbations.</td>
+    </tr>
+    <tr>
+      <td>Top WGCNA module (ME2, Luminal/ER axis)</td>
+      <td>11/11</td>
+      <td><span class="badge context">CONTEXT DEPENDENT</span></td>
+      <td>Consistent direction (11/11), nominal p<0.05 in 9/11, but attenuated when adjusted for ER IHC context.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<figure>
+  <img src="figures/fig4_perturbation_and_verdict_audit.png" alt="Stage 04 counterfactual perturbation forest plot and 4-tier verdict summary">
+  <figcaption><strong>Figure 4.</strong> Counterfactual stability and final verdicts. <strong>A.</strong> Adjusted hazard ratios for <code>MOFA_F9</code> across <code>P1&ndash;P5</code> perturbations; the only interval crossing <code>1.0</code> occurred on <code>PFI</code> after <code>LOMO</code> immune and stromal adjustment. <strong>B.</strong> Programmatic 4-tier verdict summary across <code>H1&ndash;H4</code> and key clinical/multi-omics predictors.</figcaption>
+</figure>
+
+<h2 id="sec5">5. Limitations and Untested Space</h2>
+<p>These findings remain scoped to retrospective public TCGA-BRCA matrices and do not establish causal mechanisms or clinical utility without external validation:</p>
+<ul>
+  <li>No raw FASTQ/BAM files available to verify sample-level SNP fingerprinting for same-sex swaps.</li>
+  <li>DNA methylation HM450 was skipped during Stage 0 due to upstream HTTP 429 rate limiting on UCSC Xena.</li>
+  <li>Treatment regimen (endocrine therapy, chemotherapy, HER2-targeted therapy) completeness is limited and not uniformly adjusted.</li>
+  <li>TCGA-BRCA has modest OS/PFI event rates (~14-16%), limiting power for rare subgroups and late (>5 yr) events.</li>
+  <li>No external independent breast cancer validation cohort (e.g. METABRIC) evaluated in this repository.</li>
+  <li>Causal direction between tumor microenvironment (immune/stromal) infiltration and survival cannot be established from bulk cross-sectional TCGA expression.</li>
+  <li>Transductive unsupervised caveat (Stage 03): MOFA+ and WGCNA were fitted on n = 717 before CV for interpretability; only the Inductive PCA control runs variance filtering, scaling, and PCA strictly inside each training fold.</li>
+  <li>Post-hoc factor selection (Stage 03/04): MOFA_F9 was selected by minimum OS_adj_p across active factors, explains small summed variance, misses PFI FDR significance, and requires external validation (METABRIC or SCAN-B) before any translational claim.</li>
+  <li>Residual cutpoint FPR (Stage 02): pooled OOF log-rank testing lowered MKI67 null FPR substantially and centered median C-index near 0.50, but stayed above nominal 5% due to fold-wise cutpoint variability.</li>
+</ul>
+
+<div class="doc-footer">
+  Generated deterministically from <code>src/05_build_report.py</code> and <code>results/tables/key_metrics.json</code>
+  (schema <code>3.0</code>, timestamp <code>2026-12-30T18:58:52.789417+00:00</code>).
+  Figures are stored as 300-DPI PNG and vector SVG under <code>results/figures/</code>.
+  Peak RSS across Stages 0.5&ndash;04 remained at <code>&le; 0.4744 GiB</code> (budget <code>&le; 10.0 GiB</code>).
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightbox-img" src="" alt="Expanded figure view">
+</div>
+<script>
+  document.querySelectorAll('figure img').forEach(function (img) {
+    img.addEventListener('click', function () {
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+  });
+</script>
+</body>
+</html>

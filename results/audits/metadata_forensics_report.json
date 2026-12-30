@@ -1,0 +1,265 @@
+{
+  "schema_version": "3.0",
+  "stage": "01_metadata_forensics",
+  "generated_utc": "2026-12-30T18:52:50.354133+00:00",
+  "severity_counts": {
+    "BLOCKER": 0,
+    "MAJOR": 1,
+    "MINOR": 0
+  },
+  "blockers": [],
+  "cohort_summary": {
+    "all_brca_cdr_rows": 1236,
+    "unique_patients": 1097,
+    "primary_01_n": 1097,
+    "solid_normal_11_excluded_from_survival": 132,
+    "metastatic_06_excluded_from_survival": 7,
+    "redacted_flagged": 5,
+    "male_flagged": 12,
+    "os_invalid_flagged": 14,
+    "pfi_invalid_flagged": 14,
+    "clean_os_eligible": 1078,
+    "clean_pfi_eligible": 1078,
+    "clean_os_events": 151,
+    "clean_pfi_events": 145,
+    "has_mrna": 1095,
+    "has_rppa": 741,
+    "has_cna": 1079,
+    "has_all_3omics": 729,
+    "all_3omics_clean_os_events": 106,
+    "all_3omics_clean_pfi_events": 100,
+    "stage_simple_counts": {
+      "Stage II": 621,
+      "Stage III": 249,
+      "Stage I": 183,
+      "Unknown": 24,
+      "Stage IV": 20
+    },
+    "subtype_clean_counts": {
+      "LumA": 565,
+      "LumB": 217,
+      "Basal": 191,
+      "Her2": 82,
+      "Normal": 40,
+      "Unknown": 2
+    },
+    "er_status_clean_counts": {
+      "Positive": 808,
+      "Negative": 238,
+      "Unknown": 51
+    },
+    "n_tss_total": 40,
+    "n_tss_ge_10": 19
+  },
+  "within_patient_consistency": {
+    "n_multi_sample_patients": 135,
+    "contradictions_by_field": {
+      "OS": 0,
+      "OS.time": 0,
+      "PFI": 0,
+      "PFI.time": 0,
+      "age_at_initial_pathologic_diagnosis": 0,
+      "gender": 0,
+      "ajcc_pathologic_tumor_stage": 0
+    },
+    "total_contradictions": 0
+  },
+  "brca_normal_subtype_crosstab": {
+    "01": {
+      "Basal": 191,
+      "Her2": 82,
+      "LumA": 565,
+      "LumB": 217,
+      "Normal": 40,
+      "Unknown": 2
+    },
+    "06": {
+      "Basal": 1,
+      "Her2": 0,
+      "LumA": 3,
+      "LumB": 2,
+      "Normal": 1,
+      "Unknown": 0
+    },
+    "11": {
+      "Basal": 0,
+      "Her2": 0,
+      "LumA": 12,
+      "LumB": 0,
+      "Normal": 101,
+      "Unknown": 19
+    }
+  },
+  "identity_checks": {
+    "sex_auroc": 1.0,
+    "sex_y_markers_present": [
+      "RPS4Y1",
+      "DDX3Y",
+      "KDM5D",
+      "EIF1AY",
+      "UTY"
+    ],
+    "sex_discordant_n": 0,
+    "sex_discordant_ids": [],
+    "esr1_er_ihc_auroc": 0.9586,
+    "er_discordant_n": 24,
+    "rppa_er_antibody": "ERALPHA",
+    "rppa_eralpha_er_ihc_auroc": 0.9573
+  },
+  "mrna_scale_health": {
+    "n_genes": 20530,
+    "n_samples_primary": 1095,
+    "nan_count": 0,
+    "duplicate_genes": 0,
+    "zero_var_genes": 282,
+    "immune_markers_used": [
+      "PTPRC",
+      "CD3D",
+      "CD8A",
+      "MS4A1",
+      "CD68",
+      "NKG7"
+    ],
+    "stromal_markers_used": [
+      "COL1A1",
+      "FAP",
+      "DCN",
+      "VIM",
+      "PDGFRB",
+      "THY1"
+    ]
+  },
+  "rppa_selection_bias": {
+    "OS_logrank": {
+      "n_rppa": 727,
+      "n_no_rppa": 351,
+      "events_rppa": 109,
+      "events_no_rppa": 42,
+      "p_value": 0.6990515466525578
+    },
+    "PFI_logrank": {
+      "n_rppa": 727,
+      "n_no_rppa": 351,
+      "events_rppa": 102,
+      "events_no_rppa": 43,
+      "p_value": 0.8781039705651963
+    },
+    "age_mannwhitney": {
+      "median_rppa": 58.0,
+      "median_no_rppa": 59.0,
+      "p_value": 0.19319259698068825
+    },
+    "stage_simple_chi2": {
+      "chi2": 4.140655721935202,
+      "cramers_v": 0.0614,
+      "p_value": 0.38730471830874286
+    },
+    "subtype_clean_chi2": {
+      "chi2": 30.97588995865136,
+      "cramers_v": 0.168,
+      "p_value": 9.470484737573317e-06
+    },
+    "tss_grouped_chi2": {
+      "chi2": 289.96652907276524,
+      "cramers_v": 0.5141,
+      "p_value": 2.265690218854164e-50
+    }
+  },
+  "tss_confounding": {
+    "subtype_clean": {
+      "chi2": 188.45906952886236,
+      "cramers_v": 0.1854,
+      "p_value": 3.873595122598864e-08,
+      "n_sites_grouped": 20
+    },
+    "stage_simple": {
+      "chi2": 202.7133253409418,
+      "cramers_v": 0.2149,
+      "p_value": 1.7894860935873325e-13,
+      "n_sites_grouped": 20
+    },
+    "er_status_clean": {
+      "chi2": 404.9637932838577,
+      "cramers_v": 0.4296,
+      "p_value": 6.487026616032318e-63,
+      "n_sites_grouped": 20
+    },
+    "OS": {
+      "chi2": 158.64684689844668,
+      "cramers_v": 0.3803,
+      "p_value": 4.64606803524544e-24,
+      "n_sites_grouped": 20
+    },
+    "PFI": {
+      "chi2": 83.10658038093756,
+      "cramers_v": 0.2752,
+      "p_value": 5.387909583762679e-10,
+      "n_sites_grouped": 20
+    }
+  },
+  "design_rank_and_vif": {
+    "n_complete_case": 1022,
+    "n_params_with_intercept": 9,
+    "matrix_rank": 9,
+    "vifs": {
+      "age_z": 1.02,
+      "stage_high": 1.016,
+      "er_negative": 3.065,
+      "sub_Her2": 1.408,
+      "sub_LumA": 5.175,
+      "sub_LumB": 3.831,
+      "sub_Normal": 1.322,
+      "sub_Unknown": 1.023
+    }
+  },
+  "pca_audit": {
+    "mrna_pc1_var_pct": 14.31,
+    "mrna_pc2_var_pct": 8.66,
+    "mrna_pc_drivers": {
+      "subtype_clean": {
+        "PC1_R2": 0.8167,
+        "PC2_R2": 0.3273
+      },
+      "er_status_clean": {
+        "PC1_R2": 0.5571,
+        "PC2_R2": 0.0533
+      },
+      "stage_simple": {
+        "PC1_R2": 0.0076,
+        "PC2_R2": 0.0268
+      },
+      "tss_grouped": {
+        "PC1_R2": 0.0332,
+        "PC2_R2": 0.0799
+      },
+      "age": {
+        "PC1_R2": 0.0328,
+        "PC2_R2": 0.0157
+      },
+      "immune_score": {
+        "PC1_R2": 0.1602,
+        "PC2_R2": 0.2284
+      },
+      "stromal_score": {
+        "PC1_R2": 0.0,
+        "PC2_R2": 0.2731
+      }
+    },
+    "mrna_pca_outliers_rz_gt_5": 0,
+    "rppa_pca_outliers_rz_gt_5": 1
+  },
+  "handoff_items": {
+    "blind_spots": [
+      "No raw FASTQ/BAM files available to verify sample-level SNP fingerprinting for same-sex swaps.",
+      "DNA methylation HM450 was skipped during Stage 0 due to upstream HTTP 429 rate limiting on UCSC Xena.",
+      "Treatment regimen (endocrine therapy, chemotherapy, HER2-targeted therapy) completeness is limited and not uniformly adjusted.",
+      "TCGA-BRCA has modest OS/PFI event rates (~14-16%), limiting power for rare subgroups and late (>5 yr) events."
+    ],
+    "counterfactual_qc_questions": [
+      "Do survival and subtype conclusions shift when restricting to the RPPA-available subset (n=729) vs full primary cohort?",
+      "Do MOFA+ latent factors capture Tissue Source Site (TSS) or immune/stromal infiltration rather than intrinsic tumor survival biology?",
+      "How much apparent prognostic signal in single-gene cutpoints and high-dim Cox models disappears under strict OOF validation and permutation nulls?"
+    ]
+  },
+  "peak_rss_gb": 0.3257
+}

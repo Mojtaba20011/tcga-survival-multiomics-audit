@@ -1,0 +1,7 @@
+pillar,check,metric,value,status,detail
+2_independence,within_patient_survival_demo_consistency,n_contradicting_patient_fields,0,PASS,Checked 135 multi-sample patients across 7 fields.
+1_provenance,brca_normal_subtype_vs_tissue_type,solid_normal_11_vs_primary_01,101_vs_40,FLAG_INFO,Separated 132 solid tissue normals (-11) and 7 metastatic (-06) from primary tumor survival cohort.
+1_provenance,transcriptomic_sex_verification,auroc_and_discordant_count,"AUROC=1.0000, n_disc=0",PASS,"Y markers used: ['RPS4Y1', 'DDX3Y', 'KDM5D', 'EIF1AY', 'UTY']; n_male=12"
+1_provenance,esr1_mrna_vs_er_ihc,auroc_and_discordant_count,"AUROC=0.9586, n_disc=24",PASS,"ER+ q05=10.31, ER- q95=12.24; RPPA ER antibody=ERALPHA"
+3_confounding,rppa_selection_bias_tss,cramers_v_and_p,"V=0.514, p=2.27e-50",MAJOR,"OS p=0.699, PFI p=0.878, stage V=0.061"
+4_scale_and_outliers,mrna_and_rppa_pca_outliers,n_outliers_rz_gt_5,"mRNA=0, RPPA=1",FLAG_INFO,"mRNA var explained PC1=14.3%, PC2=8.7%"

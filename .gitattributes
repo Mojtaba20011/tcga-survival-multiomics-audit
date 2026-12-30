@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gz binary
+*.npz binary
+*.h5 binary
+*.h5ad binary
